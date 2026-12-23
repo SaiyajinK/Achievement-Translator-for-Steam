@@ -58,7 +58,7 @@ function createWrapper(original: object | string, react: ReactFactory): (props: 
         return;
       }
       const doc = element.ownerDocument;
-      if (!doc.body?.classList?.contains('OverlayPopupBody')) return;
+      if (!doc.body?.matches("[class~=\"OverlayPopupBody\"], [class~=\"SxNtKCK28Es-\"], [class~=\"ModalDialogBody\"]")) return;
       registered = doc;
       registerReactOverlayDocument(doc, appId);
     };
@@ -99,7 +99,7 @@ export function installAchievementOverlayReactHook(): void {
     try {
       const [type, props] = args;
       const classes = typeof props?.className === 'string' ? props.className.split(/\s+/) : [];
-      if (type === 'div' && classes.includes('OverlayPopup') && classes.includes('Achievements')) {
+      if (type === 'div' && ["OverlayPopup", "i3MwXyLhj00-", "a924d-UhvAk-"].some(name => classes.includes(name)) && ["Achievements", "OverlayAchievements", "_5aS7TMB35j4-", "RSHVZvm-VhI-", "ZIP-MWMiskE-"].some(name => classes.includes(name))) {
         args[0] = createWrapper(type, react);
         return;
       }

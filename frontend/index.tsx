@@ -1,5 +1,5 @@
 import { definePlugin } from 'millennium';
-import { startAchievementTranslator } from './achievements';
+import { startAchievementTranslator, startManagerIntegration } from './achievements';
 import { getLanguage } from './locales';
 import { settingsDescription } from './settings-locales';
 import { installAchievementOverlayReactHook } from './react-overlay-hook';
@@ -41,6 +41,7 @@ export default definePlugin(() => {
   // The existing DOM monitoring remains for the library achievement popup.
   installAchievementOverlayReactHook();
   void startAchievementTranslator(true);
+  startManagerIntegration();
 
   return {
     title: 'Achievement Translator',
